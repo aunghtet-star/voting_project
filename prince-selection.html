@@ -83,211 +83,52 @@
             border: 1px solid #e5e7eb;
         }
 
-        .carousel-container {
-            position: relative;
-            overflow: hidden;
+        .image-container {
+            padding: 24px;
+            padding-bottom: 16px;
         }
 
-        .carousel-wrapper {
-            display: flex;
-            transition: transform 0.5s ease-in-out;
-        }
-
-        .carousel-slide {
-            min-width: 100%;
-            flex-shrink: 0;
-        }
-
-        .carousel-nav {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            background: rgba(255, 255, 255, 0.95);
-            border: none;
-            border-radius: 50%;
-            width: 44px;
-            height: 44px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            z-index: 10;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-        }
-
-        .carousel-nav:hover {
-            background: white;
-            transform: translateY(-50%) scale(1.1);
-            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
-        }
-
-        .carousel-nav.prev {
-            left: 15px;
-        }
-
-        .carousel-nav.next {
-            right: 15px;
-        }
-
-        .carousel-nav svg {
-            width: 22px;
-            height: 22px;
-            fill: #1e3a8a;
-        }
-
-        .carousel-dots {
-            display: flex;
-            justify-content: center;
-            gap: 10px;
-            padding: 20px 0 16px 0;
-        }
-
-        .carousel-dot {
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            background: #d1d5db;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .carousel-dot:hover {
-            background: #9ca3af;
-            transform: scale(1.1);
-        }
-
-        .carousel-dot.active {
-            background: #1e3a8a;
-            transform: scale(1.3);
-        }
-
-        .candidate-info {
+        .candidate-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 16px;
             transition: all 0.4s ease;
         }
 
-        .candidate-info.updating {
-            opacity: 0.7;
-            transform: translateY(5px);
-        }
-
-        @media (max-width: 640px) {
-            .carousel-nav {
-                width: 38px;
-                height: 38px;
-            }
-
-            .carousel-nav svg {
-                width: 18px;
-                height: 18px;
-            }
-
-            .carousel-nav.prev {
-                left: 10px;
-            }
-
-            .carousel-nav.next {
-                right: 10px;
-            }
-
-            .carousel-dot {
-                width: 10px;
-                height: 10px;
-            }
+        .candidate-info {
+            transition: all 0.3s ease;
         }
     </style>
 </head>
 <body class="bg-gray-50 min-h-screen flex flex-col items-center justify-center p-4">
     <div class="w-full max-w-md mx-auto space-y-8">
+        <!-- Main Card with Carousel -->
         <div class="bg-white rounded-3xl overflow-hidden card-shadow">
+            <!-- Title -->
             <div class="p-6 text-center">
                 <h1 class="text-2xl font-bold navy-text">PRINCE Selection</h1>
             </div>
             
-            <div class="carousel-container">
-                <button class="carousel-nav prev" onclick="previousSlide()" aria-label="Previous candidate">
-                    <svg viewBox="0 0 24 24">
-                        <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/>
-                    </svg>
-                </button>
-                <button class="carousel-nav next" onclick="nextSlide()" aria-label="Next candidate">
-                    <svg viewBox="0 0 24 24">
-                        <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
-                    </svg>
-                </button>
-
-                <div class="carousel-wrapper" id="carousel-wrapper">
-                    <div class="carousel-slide">
-                        <div class="px-6 pb-4">
-                            <div class="rounded-2xl overflow-hidden">
-                                <img src="https://placehold.co/300x400/f3f4f6/3b82f6?text=William+Hart" 
-                                     alt="Prince candidate William Hart" 
-                                     class="w-full h-64 object-cover">
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="carousel-slide">
-                        <div class="px-6 pb-4">
-                            <div class="rounded-2xl overflow-hidden">
-                                <img src="https://placehold.co/300x400/f3f4f6/6366f1?text=Oliver+Knight" 
-                                     alt="Prince candidate Oliver Knight" 
-                                     class="w-full h-64 object-cover">
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="carousel-slide">
-                        <div class="px-6 pb-4">
-                            <div class="rounded-2xl overflow-hidden">
-                                <img src="https://placehold.co/300x400/f3f4f6/8b5cf6?text=Ethan+Prince" 
-                                     alt="Prince candidate Ethan Prince" 
-                                     class="w-full h-64 object-cover">
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="carousel-slide">
-                        <div class="px-6 pb-4">
-                            <div class="rounded-2xl overflow-hidden">
-                                <img src="https://placehold.co/300x400/f3f4f6/06b6d4?text=Lucas+Sterling" 
-                                     alt="Prince candidate Lucas Sterling" 
-                                     class="w-full h-64 object-cover">
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="carousel-slide">
-                        <div class="px-6 pb-4">
-                            <div class="rounded-2xl overflow-hidden">
-                                <img src="https://placehold.co/300x400/f3f4f6/14b8a6?text=Noah+Royal" 
-                                     alt="Prince candidate Noah Royal" 
-                                     class="w-full h-64 object-cover">
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="carousel-dots">
-                    <div class="carousel-dot active" onclick="goToSlide(0)" aria-label="Go to candidate 1"></div>
-                    <div class="carousel-dot" onclick="goToSlide(1)" aria-label="Go to candidate 2"></div>
-                    <div class="carousel-dot" onclick="goToSlide(2)" aria-label="Go to candidate 3"></div>
-                    <div class="carousel-dot" onclick="goToSlide(3)" aria-label="Go to candidate 4"></div>
-                    <div class="carousel-dot" onclick="goToSlide(4)" aria-label="Go to candidate 5"></div>
-                </div>
+            <!-- Image Display -->
+            <div class="image-container">
+                <img id="candidate-image" src="" alt="Prince candidate" class="candidate-image">
             </div>
             
+            <!-- Navy Background Info Section -->
             <div class="navy-bg text-white text-center py-6 px-6">
                 <div class="space-y-1 candidate-info" id="candidate-info">
                     <p class="text-lg font-semibold" id="candidate-number">No 1</p>
-                    <p class="text-lg font-semibold" id="candidate-name">William Hart</p>
-                    <p class="text-lg font-semibold" id="candidate-department">Information Technology</p>
+                    <p class="text-lg font-semibold" id="candidate-name">Alexander Crown</p>
+                    <p class="text-lg font-semibold" id="candidate-department">Civil Engineering</p>
                 </div>
             </div>
         </div>
         
+        <!-- Radio Button Selection Box -->
         <div class="selection-box">
             <form id="selection-form">
+                <!-- First Row: 1-5 -->
                 <div class="radio-grid">
                     <label class="radio-label" for="option-1">
                         <span class="text-sm font-medium text-gray-700">1</span>
@@ -311,6 +152,7 @@
                     </label>
                 </div>
                 
+                <!-- Second Row: 6-9 -->
                 <div class="radio-grid">
                     <label class="radio-label" for="option-6">
                         <span class="text-sm font-medium text-gray-700">6</span>
@@ -333,6 +175,7 @@
         </div>
     </div>
     
+    <!-- Next Button -->
     <div class="fixed bottom-8 left-8">
         <button onclick="goBack()" class="bg-gray-200 text-gray-800 px-8 py-3 rounded-full font-semibold text-lg hover:bg-gray-300 transition">
             Previous
@@ -347,144 +190,119 @@
 
     <script>
         let selectedOption = null;
-        let currentSlide = 0;
+        let currentCandidateIndex = 0;
         
+        // Candidate data with images
         const candidates = [
             {
                 number: "No 1",
-                name: "William Hart",
-                department: "Information Technology"
+                name: "Lucas Knight",
+                department: "Computer Engineering",
+                image: "https://placehold.co/300x400/f3f4f6/6366f1?text=Lucas+Knight"
             },
             {
                 number: "No 2", 
-                name: "Oliver Knight",
-                department: "Data Science"
+                name: "Oliver Baron",
+                department: "Business",
+                image: "https://placehold.co/300x400/f3f4f6/8b5cf6?text=Oliver+Baron"
             },
             {
                 number: "No 3",
-                name: "Ethan Prince", 
-                department: "Robotics Engineering"
+                name: "Ethan Duke", 
+                department: "Marketing",
+                image: "https://placehold.co/300x400/f3f4f6/ec4899?text=Ethan+Duke"
             },
             {
                 number: "No 4",
-                name: "Lucas Sterling",
-                department: "Aerospace Engineering"
+                name: "Noah Prince",
+                department: "Finance",
+                image: "https://placehold.co/300x400/f3f4f6/f59e0b?text=Noah+Prince"
             },
             {
                 number: "No 5",
-                name: "Noah Royal",
-                department: "Marine Biology"
+                name: "Liam Earl",
+                department: "Economics",
+                image: "https://placehold.co/300x400/f3f4f6/10b981?text=Liam+Earl"
+            },
+            {
+                number: "No 6",
+                name: "Mason Lord",
+                department: "Architecture",
+                image: "https://placehold.co/300x400/f3f4f6/3b82f6?text=Mason+Lord"
+            },
+            {
+                number: "No 7",
+                name: "Logan Count",
+                department: "Design",
+                image: "https://placehold.co/300x400/f3f4f6/ef4444?text=Logan+Count"
+            },
+            {
+                number: "No 8",
+                name: "Jacob Marquis",
+                department: "IT",
+                image: "https://placehold.co/300x400/f3f4f6/14b8a6?text=Jacob+Marquis"
+            },
+            {
+                number: "No 9",
+                name: "Benjamin Duke",
+                department: "Management",
+                image: "https://placehold.co/300x400/f3f4f6/f97316?text=Benjamin+Duke"
             }
         ];
 
-        function updateCarousel() {
-            const wrapper = document.getElementById('carousel-wrapper');
-            const dots = document.querySelectorAll('.carousel-dot');
-            const candidateInfo = document.getElementById('candidate-info');
-            
-            candidateInfo.classList.add('updating');
-            wrapper.style.transform = `translateX(-${currentSlide * 100}%)`;
-            
-            dots.forEach((dot, index) => {
-                dot.classList.toggle('active', index === currentSlide);
-            });
+        let autoRotateInterval = null;
+        let isManualSelection = false;
+
+        // Initialize with random candidate
+        function initializeRandomCandidate() {
+            const randomIndex = Math.floor(Math.random() * candidates.length);
+            currentCandidateIndex = randomIndex;
+            updateCandidateDisplay(randomIndex);
+        }
+
+        // Update candidate display
+        function updateCandidateDisplay(index) {
+            const candidate = candidates[index];
+            const imgElement = document.getElementById('candidate-image');
+            imgElement.style.opacity = '0.7';
             
             setTimeout(() => {
-                updateCandidateInfo();
-                candidateInfo.classList.remove('updating');
-            }, 200);
+                imgElement.src = candidate.image;
+                document.getElementById('candidate-number').textContent = candidate.number;
+                document.getElementById('candidate-name').textContent = candidate.name;
+                document.getElementById('candidate-department').textContent = candidate.department;
+                imgElement.style.opacity = '1';
+            }, 150);
         }
 
-        function updateCandidateInfo() {
-            const candidate = candidates[currentSlide];
-            document.getElementById('candidate-number').textContent = candidate.number;
-            document.getElementById('candidate-name').textContent = candidate.name;
-            document.getElementById('candidate-department').textContent = candidate.department;
-        }
-
-        function nextSlide() {
-            currentSlide = (currentSlide + 1) % candidates.length;
-            updateCarousel();
-        }
-
-        function previousSlide() {
-            currentSlide = (currentSlide - 1 + candidates.length) % candidates.length;
-            updateCarousel();
-        }
-
-        function goToSlide(index) {
-            if (index !== currentSlide) {
-                currentSlide = index;
-                updateCarousel();
-            }
-        }
-
-        let startX = 0;
-        let endX = 0;
-        let isDragging = false;
-
-        const carouselContainer = document.querySelector('.carousel-container');
-
-        carouselContainer.addEventListener('touchstart', (e) => {
-            startX = e.touches[0].clientX;
-            isDragging = true;
-        }, { passive: true });
-
-        carouselContainer.addEventListener('touchmove', (e) => {
-            if (!isDragging) return;
-            e.preventDefault();
-        }, { passive: false });
-
-        carouselContainer.addEventListener('touchend', (e) => {
-            if (!isDragging) return;
-            endX = e.changedTouches[0].clientX;
-            handleSwipe();
-            isDragging = false;
-        }, { passive: true });
-
-        carouselContainer.addEventListener('mousedown', (e) => {
-            startX = e.clientX;
-            isDragging = true;
-            carouselContainer.style.cursor = 'grabbing';
-        });
-
-        document.addEventListener('mousemove', (e) => {
-            if (!isDragging) return;
-            e.preventDefault();
-        });
-
-        document.addEventListener('mouseup', (e) => {
-            if (!isDragging) return;
-            endX = e.clientX;
-            handleSwipe();
-            isDragging = false;
-            carouselContainer.style.cursor = 'grab';
-        });
-
-        function handleSwipe() {
-            const threshold = 50;
-            const diff = startX - endX;
-
-            if (Math.abs(diff) > threshold) {
-                if (diff > 0) {
-                    nextSlide();
-                } else {
-                    previousSlide();
+        // Auto-rotate images every 3 seconds
+        function startAutoRotate() {
+            autoRotateInterval = setInterval(() => {
+                if (!isManualSelection) {
+                    const randomIndex = Math.floor(Math.random() * candidates.length);
+                    currentCandidateIndex = randomIndex;
+                    updateCandidateDisplay(randomIndex);
                 }
+            }, 3000);
+        }
+
+        // Stop auto-rotate
+        function stopAutoRotate() {
+            if (autoRotateInterval) {
+                clearInterval(autoRotateInterval);
+                autoRotateInterval = null;
             }
         }
 
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'ArrowLeft') {
-                previousSlide();
-            } else if (e.key === 'ArrowRight') {
-                nextSlide();
-            }
-        });
-
+        // Radio button functionality
         document.querySelectorAll('input[name="selection"]').forEach(radio => {
             radio.addEventListener('change', function() {
                 selectedOption = this.value;
+                const candidateIndex = parseInt(this.value) - 1;
+                currentCandidateIndex = candidateIndex;
+                isManualSelection = true;
+                stopAutoRotate();
+                updateCandidateDisplay(candidateIndex);
                 updateNextButton();
             });
         });
@@ -502,10 +320,10 @@
         
         function handleNext() {
             if (selectedOption) {
-                const currentCandidate = candidates[currentSlide];
+                const currentCandidate = candidates[currentCandidateIndex];
                 localStorage.setItem('princeSelection', selectedOption);
-                localStorage.setItem('selectedPrinceCandidate', JSON.stringify(currentCandidate));
-                localStorage.setItem('currentPrinceCandidateIndex', currentSlide);
+                localStorage.setItem('selectedPrince', JSON.stringify(currentCandidate));
+                localStorage.setItem('currentPrinceIndex', currentCandidateIndex);
                 window.location.href = 'princess-selection.html';
             } else {
                 alert('Please make a selection before proceeding.');
@@ -516,9 +334,10 @@
             window.location.href = 'queen-selection.html';
         }
         
+        // Initialize
+        initializeRandomCandidate();
+        startAutoRotate();
         updateNextButton();
-        updateCarousel();
-        carouselContainer.style.cursor = 'grab';
     </script>
 </body>
 </html>
