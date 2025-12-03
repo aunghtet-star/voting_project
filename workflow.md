@@ -1,0 +1,1 @@
+landing -> pin -> king -> queen -> prince -> princess -> couple -> card-layout -> success

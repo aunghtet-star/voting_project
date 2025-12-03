@@ -6,51 +6,129 @@
     <title>Vote for Queen - King & Queen Voting</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="styles.css">
+    <style>
+        .carousel-container {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .carousel-track {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+        
+        .carousel-item {
+            min-width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+        
+        .radio-custom {
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            border: 2px solid #667eea;
+            border-radius: 50%;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.3s;
+        }
+        
+        .radio-custom:checked {
+            background: #667eea;
+            border: 2px solid #667eea;
+        }
+        
+        .radio-custom:checked::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 10px;
+            height: 10px;
+            background: white;
+            border-radius: 50%;
+        }
+    </style>
 </head>
 <body class="bg-gray-50">
     <!-- Queen Voting Screen -->
     <div class="min-h-screen bg-gray-50 py-8 px-4">
-        <div class="max-w-6xl mx-auto">
+        <div class="max-w-4xl mx-auto">
             <div class="text-center mb-8">
                 <img src="King and queen voting system/Queen.png" alt="Queen Crown" class="w-24 h-24 mx-auto mb-4">
-                <h2 class="text-4xl font-bold text-gray-800 mb-2">Vote for Queen</h2>
-                <p class="text-gray-600">Select your preferred candidate</p>
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-2">Vote for Queen</h2>
+                <p class="text-gray-600">Swipe to view candidates and select your choice</p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-                <!-- Queen Candidates -->
-                <div class="candidate-card bg-white rounded-2xl p-6 text-center card-shadow cursor-pointer" onclick="selectQueen(1)">
-                    <img src="King and queen voting system/Princess.png" alt="Princess" class="w-32 h-32 mx-auto mb-4 object-cover rounded-full">
-                    <h3 class="text-xl font-bold text-gray-800 mb-2">Emma Grace</h3>
-                    <p class="text-gray-600 text-sm mb-4">Valedictorian | Art Club</p>
-                    <div class="w-6 h-6 border-2 border-gray-300 rounded-full mx-auto" id="queen-check-1"></div>
-                </div>
+            <!-- Carousel -->
+            <div class="carousel-container relative mb-8">
+                <div class="carousel-track" id="carousel-track">
+                    <!-- Candidate 1 -->
+                    <div class="carousel-item">
+                        <div class="bg-white rounded-3xl p-8 max-w-sm w-full card-shadow">
+                            <div class="text-center">
+                                <img src="King and queen voting system/Princess.png" alt="Princess" class="w-48 h-48 mx-auto mb-6 object-cover rounded-full shadow-lg">
+                                <h3 class="text-2xl font-bold text-gray-800 mb-2">Emma Grace</h3>
+                                <p class="text-gray-600 mb-6">Valedictorian | Art Club</p>
+                                
+                            </div>
+                        </div>
+                    </div>
 
-                <div class="candidate-card bg-white rounded-2xl p-6 text-center card-shadow cursor-pointer" onclick="selectQueen(2)">
-                    <img src="King and queen voting system/Princess.png" alt="Princess" class="w-32 h-32 mx-auto mb-4 object-cover rounded-full">
-                    <h3 class="text-xl font-bold text-gray-800 mb-2">Sophia Pearl</h3>
-                    <p class="text-gray-600 text-sm mb-4">Dance Captain | Yearbook Editor</p>
-                    <div class="w-6 h-6 border-2 border-gray-300 rounded-full mx-auto" id="queen-check-2"></div>
-                </div>
+                    <!-- Candidate 2 -->
+                    <div class="carousel-item">
+                        <div class="bg-white rounded-3xl p-8 max-w-sm w-full card-shadow">
+                            <div class="text-center">
+                                <img src="King and queen voting system/Princess.png" alt="Princess" class="w-48 h-48 mx-auto mb-6 object-cover rounded-full shadow-lg">
+                                <h3 class="text-2xl font-bold text-gray-800 mb-2">Sophia Pearl</h3>
+                                <p class="text-gray-600 mb-6">Dance Captain | Yearbook Editor</p>
+                                
+                            </div>
+                        </div>
+                    </div>
 
-                <div class="candidate-card bg-white rounded-2xl p-6 text-center card-shadow cursor-pointer" onclick="selectQueen(3)">
-                    <img src="King and queen voting system/Princess.png" alt="Princess" class="w-32 h-32 mx-auto mb-4 object-cover rounded-full">
-                    <h3 class="text-xl font-bold text-gray-800 mb-2">Olivia Rose</h3>
-                    <p class="text-gray-600 text-sm mb-4">Science Fair Winner | Choir</p>
-                    <div class="w-6 h-6 border-2 border-gray-300 rounded-full mx-auto" id="queen-check-3"></div>
-                </div>
+                    <!-- Candidate 3 -->
+                    <div class="carousel-item">
+                        <div class="bg-white rounded-3xl p-8 max-w-sm w-full card-shadow">
+                            <div class="text-center">
+                                <img src="King and queen voting system/Princess.png" alt="Princess" class="w-48 h-48 mx-auto mb-6 object-cover rounded-full shadow-lg">
+                                <h3 class="text-2xl font-bold text-gray-800 mb-2">Olivia Rose</h3>
+                                <p class="text-gray-600 mb-6">Science Fair Winner | Choir</p>
+                                
+                            </div>
+                        </div>
+                    </div>
 
-                <div class="candidate-card bg-white rounded-2xl p-6 text-center card-shadow cursor-pointer" onclick="selectQueen(4)">
-                    <img src="King and queen voting system/Princess.png" alt="Princess" class="w-32 h-32 mx-auto mb-4 object-cover rounded-full">
-                    <h3 class="text-xl font-bold text-gray-800 mb-2">Isabella Diamond</h3>
-                    <p class="text-gray-600 text-sm mb-4">Volleyball Team | Photography</p>
-                    <div class="w-6 h-6 border-2 border-gray-300 rounded-full mx-auto" id="queen-check-4"></div>
+                    <!-- Candidate 4 -->
+                    <div class="carousel-item">
+                        <div class="bg-white rounded-3xl p-8 max-w-sm w-full card-shadow">
+                            <div class="text-center">
+                                <img src="King and queen voting system/Princess.png" alt="Princess" class="w-48 h-48 mx-auto mb-6 object-cover rounded-full shadow-lg">
+                                <h3 class="text-2xl font-bold text-gray-800 mb-2">Isabella Diamond</h3>
+                                <p class="text-gray-600 mb-6">Volleyball Team | Photography</p>
+                                
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
+        </div>
+    </div>
 
-            <div class="text-center">
-                <button onclick="showConfirmModal()" class="gradient-bg text-white px-12 py-4 rounded-full text-lg font-semibold hover:opacity-90 transition transform hover:scale-105 shadow-lg disabled:opacity-50 disabled:cursor-not-allowed" id="queen-submit-btn" disabled>
-                    Submit Votes
+    <!-- Static Bottom Vote Bar -->
+    <div class="fixed bottom-0 left-0 right-0 z-40">
+        <div class="max-w-4xl mx-auto px-4 pb-4">
+            <div class="bg-white/95 backdrop-blur rounded-2xl shadow-lg border border-gray-100 px-6 py-4 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <input type="radio" id="queen-current-radio" class="radio-custom" onchange="toggleCurrentSelection()">
+                    <label for="queen-current-radio" id="queen-current-label" class="text-base md:text-lg font-semibold text-gray-800">No. 1 — Emma Grace</label>
+                </div>
+                <button onclick="showConfirmModal()" class="gradient-bg text-white px-8 py-3 rounded-xl font-semibold hover:opacity-90 transition disabled:opacity-50 disabled:cursor-not-allowed" id="queen-submit-btn" disabled>
+                    Vote
                 </button>
             </div>
         </div>
@@ -88,29 +166,52 @@
 
     <script>
         let selectedQueen = null;
+        let currentSlide = 0;
+        const totalSlides = 4;
         const candidates = ['Emma Grace', 'Sophia Pearl', 'Olivia Rose', 'Isabella Diamond'];
         const kingName = localStorage.getItem('kingName') || 'Unknown';
 
-        function selectQueen(id) {
-            // Remove previous selection
-            for (let i = 1; i <= 4; i++) {
-                const card = document.querySelector(`.candidate-card:nth-child(${i})`);
-                const check = document.getElementById(`queen-check-${i}`);
-                card.classList.remove('selected-card');
-                check.classList.remove('bg-purple-600');
-                check.innerHTML = '';
+        function updateCarousel() {
+            const track = document.getElementById('carousel-track');
+            track.style.transform = `translateX(-${currentSlide * 100}%)`;
+            updateControls();
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides - 1) {
+                currentSlide++;
+                updateCarousel();
             }
+        }
 
-            // Add new selection
-            selectedQueen = id;
-            const card = document.querySelector(`.candidate-card:nth-child(${id})`);
-            const check = document.getElementById(`queen-check-${id}`);
-            card.classList.add('selected-card');
-            check.classList.add('bg-purple-600');
-            check.innerHTML = '<svg class="w-4 h-4 text-white mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>';
+        function prevSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                updateCarousel();
+            }
+        }
 
-            // Enable submit button
-            document.getElementById('queen-submit-btn').disabled = false;
+        function goToSlide(index) {
+            currentSlide = index;
+            updateCarousel();
+        }
+
+        function toggleCurrentSelection() {
+            const currentId = currentSlide + 1;
+            if (selectedQueen === currentId) {
+                selectedQueen = null;
+            } else {
+                selectedQueen = currentId;
+            }
+            updateControls();
+        }
+
+        function updateControls() {
+            const label = document.getElementById('queen-current-label');
+            label.textContent = `No. ${currentSlide + 1} — ${candidates[currentSlide]}`;
+            const radio = document.getElementById('queen-current-radio');
+            radio.checked = selectedQueen === currentSlide + 1;
+            document.getElementById('queen-submit-btn').disabled = !selectedQueen;
         }
 
         function showConfirmModal() {
@@ -134,6 +235,36 @@
             localStorage.setItem('lastVote', JSON.stringify(votes));
             window.location.href = 'success.html';
         }
+
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        const carouselContainer = document.querySelector('.carousel-container');
+        
+        carouselContainer.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        });
+
+        carouselContainer.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        });
+
+        function handleSwipe() {
+            if (touchEndX < touchStartX - 50) {
+                nextSlide();
+            }
+            if (touchEndX > touchStartX + 50) {
+                prevSlide();
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') prevSlide();
+            if (e.key === 'ArrowRight') nextSlide();
+        });
+
+        updateCarousel();
     </script>
 </body>
 </html>

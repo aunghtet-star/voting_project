@@ -24,6 +24,9 @@
                     <p class="text-sm text-gray-600 mb-2">Your votes:</p>
                     <p class="font-semibold text-gray-800" id="voted-king">King: -</p>
                     <p class="font-semibold text-gray-800" id="voted-queen">Queen: -</p>
+                    <p class="font-semibold text-gray-800" id="voted-prince">Prince: -</p>
+                    <p class="font-semibold text-gray-800" id="voted-princess">Princess: -</p>
+                    <p class="font-semibold text-gray-800" id="voted-couple">Best Couple: -</p>
                 </div>
                 
                 <button onclick="resetVoting()" class="w-full gradient-bg text-white py-3 rounded-xl font-semibold hover:opacity-90 transition">
@@ -35,15 +38,20 @@
 
     <script>
         // Display vote information
-        const lastVote = JSON.parse(localStorage.getItem('lastVote') || '{}');
-        if (lastVote.king && lastVote.queen) {
-            document.getElementById('voted-king').textContent = `King: ${lastVote.king}`;
-            document.getElementById('voted-queen').textContent = `Queen: ${lastVote.queen}`;
-        }
+        const selectedKing = JSON.parse(localStorage.getItem('selectedKing') || '{}');
+        const selectedQueen = JSON.parse(localStorage.getItem('selectedQueen') || '{}');
+        const selectedPrince = JSON.parse(localStorage.getItem('selectedPrince') || '{}');
+        const selectedPrincess = JSON.parse(localStorage.getItem('selectedPrincess') || '{}');
+        const selectedCouple = JSON.parse(localStorage.getItem('selectedCouple') || '{}');
+
+        document.getElementById('voted-king').textContent = `King: ${selectedKing.name || 'Not selected'}`;
+        document.getElementById('voted-queen').textContent = `Queen: ${selectedQueen.name || 'Not selected'}`;
+        document.getElementById('voted-prince').textContent = `Prince: ${selectedPrince.name || 'Not selected'}`;
+        document.getElementById('voted-princess').textContent = `Princess: ${selectedPrincess.name || 'Not selected'}`;
+        document.getElementById('voted-couple').textContent = `Best Couple: ${selectedCouple.name || 'Not selected'}`;
 
         function resetVoting() {
-            localStorage.removeItem('selectedKing');
-            localStorage.removeItem('kingName');
+            localStorage.clear();
             window.location.href = 'landing.html';
         }
     </script>
